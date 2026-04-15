@@ -313,5 +313,99 @@ import { UserRepository } from "../repositories/UserRepository";
 All API endpoints include `/v1/` in their URL paths (e.g., `/api/v1/users`).
 
 This approach allows for backward compatibility when introducing breaking changes in the future. If a newer version of an endpoint requires different input parameters or returns a different response structure, a new version (e.g., `/api/v2/users`) can be created while keeping the old version operational. This prevents service disruptions for existing clients that depend on previous API versions.
-#   s o f t - e n g - p r o j e c t  
- 
+
+---
+
+## Documentation (`doc/` folder)
+
+The `doc/` folder contains all the main documentation and project artifacts. Here is an overview of its contents:
+
+- **Requirements.md**: Complete list of functional and non-functional requirements for the project. Describes what the system must do and the constraints it must respect.
+- **Estimation.md**: Effort and time estimation for the main project activities, including Gantt chart and resource allocation.
+- **swagger_v1.yaml**: OpenAPI specification file describing all API endpoints, request/response schemas, authentication, and error models. Used for automatic validation and documentation.
+- **TestReport.md**: Summary of the test strategy, test cases, and results obtained during the verification phase.
+- **TimeSheet.md**: Timesheet for tracking the hours spent by each team member on the project.
+- **assets/**: Folder containing diagrams, charts, and other visual artifacts (e.g., dependency graphs, Gantt CSV, Mermaid diagrams) used in the documentation.
+
+These documents are essential for understanding the project requirements, design decisions, API structure, testing process, and team organization. They are especially useful for onboarding new contributors or for project audits.
+
+---
+
+## Features Overview
+
+**GeoControl API** is a backend platform for managing networks, gateways, sensors, and measurements, designed to be easily extensible and integrable with modern frontends and automation tools.
+
+### Main Features
+
+- **User management**: JWT authentication, roles, user creation and deletion.
+- **Network management**: Full CRUD for networks, with dedicated endpoints.
+- **Gateway management**: Each gateway is associated with a network, with create, update, delete, and retrieve operations.
+- **Sensor management**: Each sensor is associated with a gateway, with CRUD operations.
+- **Measurement management**: Collection, filtering, and statistical analysis of sensor measurements.
+- **OpenAPI validation**: All requests are validated against the OpenAPI schema for robustness and consistency.
+- **Swagger documentation**: Always up-to-date, accessible via browser.
+- **Comprehensive testing**: Unit, integration, and e2e tests with automatic coverage.
+- **Containerization**: Ready for Docker Compose, with automatic setup of database and services.
+
+---
+
+## Architecture and Main Components
+
+### Backend (Node.js + Express + TypeORM)
+
+- **app.ts**: Configures middlewares, OpenAPI validation, routing, and error handling.
+- **index.ts**: Entrypoint that starts the server, manages shutdown and logging.
+- **config/**: Centralizes all configuration (ports, paths, DB, logging, etc.).
+- **database/connection.ts**: Initializes the database connection (SQLite/MySQL) via TypeORM.
+- **controllers/**: Business logic for each resource (users, networks, gateways, sensors, measurements).
+- **repositories/**: Data access, separating persistence logic from the rest of the application.
+- **models/dao/**: Definition of entities persisted in the database.
+- **models/dto/**: Data Transfer Objects, generated from OpenAPI.
+- **middlewares/**: Authentication, validation, error handling.
+- **services/**: Support logic (auth, logging, mapping, statistics).
+- **routes/**: REST endpoint definitions and mapping to controllers.
+- **utils.ts**: Generic utility functions.
+
+### Testing
+
+- **Jest**: Main testing framework.
+- **test/unit/**: Unit tests for single functions/classes.
+- **test/integration/**: Integration tests between components.
+- **test/e2e/**: End-to-end tests for complete flows.
+- **test/postman_collection/**: Postman suite for manual testing.
+
+### Containerization and Deployment
+
+- **docker/**: Everything needed to build and run the application in a container environment.
+- **docker-compose.yml**: Orchestration of frontend, backend, and database.
+- **scripts/**: Utility scripts for setup and maintenance.
+
+---
+
+## How a Request Flows
+
+1. **The client sends an HTTP request** (e.g., POST /api/v1/users).
+2. **OpenAPI Validator** checks that the request matches the schema.
+3. **The router** directs the request to the appropriate controller.
+4. **The controller** executes business logic and calls repositories/services.
+5. **The repository** interacts with the database via TypeORM.
+6. **The controller** returns the response, which can be validated on output.
+7. **The error handling middleware** manages errors and returns standardized responses.
+
+---
+
+## Main Dependencies
+
+- **express**: Main HTTP server.
+- **typeorm**: ORM for SQL databases (SQLite/MySQL).
+- **express-openapi-validator**: Automatic request validation.
+- **swagger-ui-express**: Interactive documentation.
+- **jsonwebtoken**: JWT authentication.
+- **jest**: Testing.
+- **nodemon/ts-node**: Development and hot-reload.
+
+---
+
+
+
+
